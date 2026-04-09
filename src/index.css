@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@1,600&family=Jost:wght@300;400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Nohemi via CDN fallback — use Jost as substitute if unavailable */
+@font-face {
+  font-family: 'Nohemi';
+  src: url('https://cdn.jsdelivr.net/gh/nicholasgasior/nohemi@main/fonts/Nohemi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  max-width: 100%;
+  padding: 0;
+  text-align: left;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ── PATTERN BACKGROUND ── */
+.pattern-bg {
+  background-color: #EAEAF0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='rgba(45,10,95,0.07)' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='rgba(45,10,95,0.05)' stroke-width='1'/%3E%3Ccircle cx='0' cy='0' r='30' fill='none' stroke='rgba(45,10,95,0.07)' stroke-width='1.5'/%3E%3Ccircle cx='80' cy='0' r='30' fill='none' stroke='rgba(45,10,95,0.07)' stroke-width='1.5'/%3E%3Ccircle cx='0' cy='80' r='30' fill='none' stroke='rgba(45,10,95,0.07)' stroke-width='1.5'/%3E%3Ccircle cx='80' cy='80' r='30' fill='none' stroke='rgba(45,10,95,0.07)' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 80px 80px;
+}
+
+/* ── NAV ── */
+.nav { padding: 0 60px; }
+.nav-links { display: flex !important; }
+.nav-burger { display: none !important; }
+.mobile-menu { display: none; }
+
+/* ── SECTION COMMON ── */
+.section-pad { padding: 80px 100px; }
+
+/* ── SERVICES GRID ── */
+.services-grid { grid-template-columns: repeat(3, 393px); justify-content: center; }
+.service-card:hover .service-img { transform: scale(1.06); }
+
+/* ── BLOG GRID ── */
+.blog-grid { grid-template-columns: repeat(3, 393px); justify-content: center; }
+.blog-card:hover .blog-img { transform: scale(1.06); }
+
+/* ── TESTIMONIAL NAV ── */
+.t-prev { left: -64px; }
+.t-next { right: -64px; }
+
+/* ── FOOTER ── */
+.footer-newsletter { padding: 36px 60px; }
+.footer-body { padding: 44px 60px 40px; flex-direction: row; align-items: flex-start; }
+.footer-right { align-items: flex-end; }
+
+/* ══════════════════════════════════
+   RESPONSIVE — TABLET (max 1100px)
+══════════════════════════════════ */
+@media (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .blog-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .section-pad { padding: 60px 40px !important; }
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE — MOBILE (max 768px)
+══════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav { padding: 0 20px !important; }
+  .nav-links { display: none !important; }
+  .nav-burger { display: flex !important; }
+  .mobile-menu { display: flex !important; }
+
+  .hero-content { padding: 0 24px !important; max-width: 100% !important; }
+  .section-pad { padding: 50px 20px !important; }
+
+  .footer-newsletter { padding: 28px 20px !important; }
+  .footer-body { padding: 32px 20px 32px !important; flex-direction: column !important; gap: 32px !important; }
+  .footer-right { align-items: flex-start !important; }
+  .footer-logo { font-size: 72px !important; }
+
+  .services-grid { grid-template-columns: 1fr !important; }
+  .blog-grid { grid-template-columns: 1fr !important; }
+
+  .t-prev { left: -20px !important; }
+  .t-next { right: -20px !important; }
+  .t-wrapper { padding: 0 28px !important; }
+}
